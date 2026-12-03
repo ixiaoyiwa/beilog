@@ -203,7 +203,7 @@ const Hero = props => {
 
         {/* 精简版电台简介 */}
         <p className='font-light tracking-wide text-white/80 text-sm sm:text-base leading-relaxed max-w-xl mb-7'>
-          这里是「念安酒馆」，一档深夜陪伴播客。有时郑重展开一封来信，有时一个人碎碎念；有人来了，就坐下慢慢聊。
+          这里是「念安酒馆」，一档深夜陪伴播客。有时郑重展开一封来信，有时一个人碎碎念；有人来了，就坐下慢慢聊。偶尔，也会加一场不一样的。
         </p>
 
         {/* 双行动按钮：次按钮采用与主按钮同色系的 1px 主题色暖琥珀细边框 */}
