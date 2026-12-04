@@ -1,4 +1,3 @@
-
 import { useState } from 'react'
 import SmartLink from '@/components/SmartLink'
 import { siteConfig } from '@/lib/config'
@@ -61,14 +60,17 @@ export default function SlotBar(props) {
     }
   ]
 
-  // 兼容 Notion 分类选项和已统计分类两种数据结构
+  // 兼容 Notion 分类选项（用于获取真实分类名）
   const optionList = Array.isArray(categoryOptions)
     ? categoryOptions
     : []
 
-  const countList = Array.isArray(categories)
+  // 恢复原逻辑：优先取 categories 的统计数据，没有则取 categoryOptions
+  const categoryCountSource = Array.isArray(categories) && categories.length > 0
     ? categories
-    : []
+    : Array.isArray(categoryOptions)
+      ? categoryOptions
+      : []
 
   const categoryTabs = categoryDefinitions
     .map(tab => {
@@ -84,8 +86,8 @@ export default function SlotBar(props) {
         return aliases.includes(normalizeCategoryName(optionName))
       })
 
-      // 兼容 categories 中的分类统计数据
-      const matchedCategory = countList.find(item =>
+      // 从统一的数据源中匹配分类数量
+      const matchedCategory = categoryCountSource.find(item =>
         aliases.includes(normalizeCategoryName(item?.name))
       )
 
